@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downtown Houston Family Tour Planner (Budget-Optimized) | Dec 24 – Dec 31</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --free-bg: #dcfce7;
+      --free-text: #166534;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Nav */
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #fff;
+      padding: 2.5rem 1.25rem 2rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      color: #ccfbf1;
+      max-width: 740px;
+      margin: 0 auto 1.2rem;
+      font-size: 1rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    nav a:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+    section h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+    .kpi .label { font-size: 0.82rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi .val { font-size: 1.35rem; font-weight: 700; color: var(--text); margin: 0.2rem 0; }
+    .kpi .note { font-size: 0.84rem; color: var(--muted); }
+
+    /* Day Filter Tabs */
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+    .day-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .day-tab.active, .day-tab:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Schedule Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr.day-group-start td {
+      border-top: 2px solid #cbd5e1;
+    }
+    .day-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      margin-bottom: 0.25rem;
+    }
+    .holiday-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+    }
+    .free-badge {
+      display: inline-block;
+      background: var(--free-bg);
+      color: var(--free-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+      margin-left: 0.25rem;
+    }
+    .cost-cell {
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    /* Interactive Budget Controls */
+    .budget-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      background: var(--surface-alt);
+      padding: 1.1rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    /* Checklist */
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .progress-bar {
+      flex: 1;
+      min-width: 200px;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .btn-small {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-small:hover { background: #e2e8f0; }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .check-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .check-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.65rem;
+      color: var(--primary-dark);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .check-item input {
+      margin-top: 0.25rem;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Cards for Guides */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .info-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      background: #fff;
+    }
+    .info-card h3 {
+      font-size: 1.04rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+    .info-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+    .info-card li { margin-bottom: 0.45rem; }
+
+    .alert-box {
+      background: var(--free-bg);
+      border-left: 4px solid var(--primary);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      color: var(--free-text);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem;
+    }
+
+    @media print {
+      nav, .day-tabs, .budget-controls, .btn-small { display: none !important; }
+      section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Downtown Houston Family Tour Planner</h1>
+  <p>Budget-Optimized 8-Day Itinerary (with Free Museum Evenings &amp; Parks), Daily Budget, Packing Checklist &amp; Local Guide</p>
+  <div class="badges">
+    <span class="badge">📅 Dec 24 – Dec 31, 2026</span>
+    <span class="badge">👨‍👩‍👦 3 Adults + 1 Child</span>
+    <span class="badge">🎟️ Free Museum Evenings Included</span>
+    <span class="badge">🍛 Indian Veg &amp; Non-Veg</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#overview">Overview &amp; Weather</a>
+  <a href="#schedule">Budget-Optimized Schedule</a>
+  <a href="#calculator">Budget Calculator</a>
+  <a href="#free-guide">Free Museum &amp; Park Timings</a>
+  <a href="#checklist">Packing Checklist</a>
+  <a href="#stays">Budget Hotels</a>
+  <a href="#food">Indian Food &amp; Groceries</a>
+  <a href="#places">Temples &amp; Safety</a>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW & WEATHER -->
+  <section id="overview">
+    <h2>🌤️ Trip Snapshot, Weather &amp; Dress Style</h2>
+    <p class="section-sub">Late December in Houston brings mild afternoons and cool mornings/evenings—ideal for layered smart-casual outfits and outdoor park days.</p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Daytime Highs</div>
+        <div class="val">60°F – 68°F</div>
+        <div class="note">15°C – 20°C; light sweaters or breathable tops</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Nighttime Lows</div>
+        <div class="val">40°F – 49°F</div>
+        <div class="note">5°C – 9°C; medium jacket needed for evening walks</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Ticket Savings</div>
+        <div class="val" style="color:#166534;">~$270 Saved</div>
+        <div class="note">Using Free Thursday &amp; Tuesday museum hours</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Est. 7-Night Total</div>
+        <div class="val" id="topTotalDisplay">$2,690</div>
+        <div class="note">Hotel, parking, food, tickets &amp; gas for 4 guests</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY-BY-DAY SCHEDULE & DAILY BUDGET -->
+  <section id="schedule">
+    <h2>🗓️ Budget-Optimized Schedule &amp; Daily Budget (Dec 24 – Dec 31)</h2>
+    <p class="section-sub">Museums are scheduled on free Thursday and Tuesday evenings, paired with free parks, temples, and 3 anchor paid attractions (Zoo Lights, Aquarium, and Space Center Houston).</p>
+
+    <div class="day-tabs" id="dayTabs">
+      <button class="day-tab active" data-day="all">All 8 Days</button>
+      <button class="day-tab" data-day="Thu, Dec 24">Thu, Dec 24</button>
+      <button class="day-tab" data-day="Fri, Dec 25">Fri, Dec 25</button>
+      <button class="day-tab" data-day="Sat, Dec 26">Sat, Dec 26</button>
+      <button class="day-tab" data-day="Sun, Dec 27">Sun, Dec 27</button>
+      <button class="day-tab" data-day="Mon, Dec 28">Mon, Dec 28</button>
+      <button class="day-tab" data-day="Tue, Dec 29">Tue, Dec 29</button>
+      <button class="day-tab" data-day="Wed, Dec 30">Wed, Dec 30</button>
+      <button class="day-tab" data-day="Thu, Dec 31">Thu, Dec 31</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="itineraryTable">
+        <thead>
+          <tr>
+            <th>Day &amp; Date</th>
+            <th>Time Block</th>
+            <th>Activities, Meals &amp; Free Timings</th>
+            <th>Est. Daily Budget</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- DEC 24 -->
+          <tr class="day-group-start" data-day="Thu, Dec 24">
+            <td rowspan="3">
+              <span class="day-pill">Thu, Dec 24</span><br>
+              <span class="holiday-tag">Christmas Eve</span>
+            </td>
+            <td><strong>8:00 AM – 12:30 PM</strong><br>Morning</td>
+            <td>Check in / drop bags at Downtown hotel. Walk around <strong>Discovery Green</strong> (free <em>Listening Vessels</em> &amp; playground) <span class="free-badge">$0</span> and stock up on water, milk, and snacks.</td>
+            <td rowspan="3" class="cost-cell">
+              ~$335 / day<br>
+              <small style="font-weight:400;color:#475569;">
+                Hotel+Tax: $185<br>
+                Parking: $35<br>
+                Food/Groc: $105<br>
+                Museum: $0 (Free)<br>
+                Gas: $10
+              </small>
+            </td>
+          </tr>
+          <tr data-day="Thu, Dec 24">
+            <td><strong>12:30 PM – 5:00 PM</strong><br>Afternoon</td>
+            <td>Indian lunch (paneer/dal + chicken/fish/shrimp) + hotel rest/nap for the child before the evening museum trip.</td>
+          </tr>
+          <tr data-day="Thu, Dec 24">
+            <td><strong>5:00 PM – 8:30 PM</strong><br>Evening</td>
+            <td><strong>Children's Museum Houston — Free Family Night Thursday (5:00 PM – 8:00 PM, last entry 7:00 PM)</strong> <span class="free-badge">$0</span> <em>(reserve free tickets online 48 hrs ahead; confirm Dec 24 holiday hours)</em>, followed by early Christmas Eve dinner and well-lit Downtown holiday lights.</td>
+          </tr>
+
+          <!-- DEC 25 -->
+          <tr class="day-group-start" data-day="Fri, Dec 25">
+            <td rowspan="3">
+              <span class="day-pill">Fri, Dec 25</span><br>
+              <span class="holiday-tag">Christmas Day</span>
+            </td>
+            <td><strong>8:30 AM – 12:30 PM</strong><br>Morning</td>
+            <td>Hotel breakfast, then a free morning at <strong>Buffalo Bayou Park</strong>—climb the <strong>Barbara Fish Daniel Nature Play Area</strong> (33-ft slide &amp; treehouse) <span class="free-badge">$0</span> and walk skyline trails.</td>
+            <td rowspan="3" class="cost-cell">
+              ~$420 / day<br>
+              <small style="font-weight:400;color:#475569;">
+                Hotel+Tax: $185<br>
+                Parking: $35<br>
+                Food: $95<br>
+                Zoo Lights: $95<br>
+                Gas: $10
+              </small>
+            </td>
+          </tr>
+          <tr data-day="Fri, Dec 25">
+            <td><strong>12:30 PM – 5:30 PM</strong><br>Afternoon</td>
+            <td>Christmas Day Indian lunch (confirm open restaurants ahead) + free afternoon stroll through Downtown's <strong>City Lights</strong> holiday villages (Peppermint Plaza &amp; Twinkle Town) <span class="free-badge">$0</span>.</td>
+          </tr>
+          <tr data-day="Fri, Dec 25">
+            <td><strong>5:30 PM – 9:00 PM</strong><br>Evening</td>
+            <td>Paid highlight #1: Evening holiday lights at <strong>TXU Energy presents Zoo Lights (Hermann Park)</strong> (open Dec 25).</td>
+          </tr>
+
+          <!-- DEC 26 -->
+          <tr class="day-group-start" data-day="Sat, Dec 26">
+            <td rowspan="3">
+              <span class="day-pill">Sat, Dec 26</span><br>
+              <span class="holiday-tag">Parks &amp; Temples</span>
+            </td>
+            <td><strong>8:30 AM – 12:30 PM</strong><br>Morning</td>
+            <td>Free morning at <strong>Hermann Park</strong>—climb the spiral mount at <strong>McGovern Centennial Gardens</strong>, explore the <strong>Japanese Garden</strong>, and play at the <strong>Playground for All Children</strong> <span class="free-badge">$0</span>.</td>
+            <td rowspan="3" class="cost-cell">
+              ~$334 / day<br>
+              <small style="font-weight:400;color:#475569;">
+                Hotel+Tax: $185<br>
+                Parking: $35<br>
+                Food/Groc: $100<br>
+                Parks/Temple: $0<br>
+                Gas: $14
+              </small>
+            </td>
+          </tr>
+          <tr data-day="Sat, Dec 26">
+            <td><strong>12:30 PM – 5:30 PM</strong><br>Afternoon</td>
+            <td>Hearty Indian lunch (veg + goat/chicken/fish), followed by a free visit to <strong>BAPS Shri Swaminarayan Mandir</strong> (Stafford) or <strong>Hindu Worship Society Temple</strong> <span class="free-badge">$0</span>.</td>
+          </tr>
+          <tr data-day="Sat, Dec 26">
+            <td><strong>5:30 PM – 8:30 PM</strong><br>Evening</td>
+            <td>Indian grocery run on <strong>Hillcroft / Harwin / Southwest Fwy</strong>, family dinner, and calm evening walk near main Downtown avenues.</td>
+          </tr>
+
+          <!-- DEC 27 -->
+          <tr class="day-group-start" data-day="Sun, Dec 27">
+            <td rowspan="3">
+              <span class="day-pill">Sun, Dec 27</span><br>
+              <span class="holiday-tag">Aquarium &amp; Lights</span>
+            </td>
+            <td><strong>8:30 AM – 12:30 PM</strong><br>Morning</td>
+            <td>Paid highlight #2: <strong>Downtown Aquarium</strong> marine exhibits &amp; rides while morning crowds are lighter + quick Downtown gas station refuel.</td>
+            <td rowspan="3" class="cost-cell">
+              ~$384 / day<br>
+              <small style="font-weight:400;color:#475569;">
+                Hotel+Tax: $185<br>
+                Parking: $35<br>
+                Food: $85<br>
+                Aquarium: $65<br>
+                Gas: $14
+              </small>
+            </td>
+          </tr>
+          <tr data-day="Sun, Dec 27">
+            <td><strong>12:30 PM – 5:30 PM</strong><br>Afternoon</td>
+            <td>Indian veg &amp; non-veg lunch (biryani, egg curry, shrimp/chicken) + mid-day rest at the hotel.</td>
+          </tr>
+          <tr data-day="Sun, Dec 27">
+            <td><strong>5:30 PM – 9:00 PM</strong><br>Evening</td>
+            <td>Evening rooftop holiday lights at <strong>Winter Wonderlawn (POST Houston)</strong> or free Downtown holiday displays.</td>
+          </tr>
+
+          <!-- DEC 28 -->
+          <tr class="day-group-start" data-day="Mon, Dec 28">
+            <td rowspan="3">
+              <span class="day-pill">Mon, Dec 28</span><br>
+              <span class="holiday-tag">NASA Space Day</span>
+            </td>
+            <td><strong>8:00 AM – 12:30 PM</strong><br>Morning</td>
+            <td>Paid highlight #3: Morning excursion to <strong>Space Center Houston</strong> (NASA tram tours, rockets, and interactive space exhibits).</td>
+            <td rowspan="3" class="cost-cell">
+              ~$465 / day<br>
+              <small style="font-weight:400;color:#475569;">
+                Hotel+Tax: $185<br>
+                Parking: $35<br>
+                Food: $95<br>
+                NASA Tix: $132<br>
+                Gas: $18
+              </small>
+            </td>
+          </tr>
+          <tr data-day="Mon, Dec 28">
+            <td><strong>12:30 PM – 5:30 PM</strong><br>Afternoon</td>
+            <td>Lunch near Clear Lake or back in Houston, hotel recharge break, and free lawn play at <strong>Discovery Green</strong> <span class="free-badge">$0</span>.</td>
+          </tr>
+          <tr data-day="Mon, Dec 28">
+            <td><strong>5:30 PM – 8:30 PM</strong><br>Evening</td>
+            <td>Indian family dinner and well-lit evening walk near <strong>Avenida Houston</strong>.</td>
+          </tr>
+
+          <!-- DEC 29 -->
+          <tr class="day-group-start" data-day="Tue, Dec 29">
+            <td rowspan="3">
+              <span class="day-pill">Tue, Dec 29</span><br>
+              <span class="holiday-tag">Free Science Night</span>
+            </td>
+            <td><strong>8:30 AM – 12:30 PM</strong><br>Morning</td>
+            <td>Free visit to <strong>Contemporary Arts Museum Houston</strong> or <strong>The Menil Collection</strong> <span class="free-badge">$0</span> + photo stop at <strong>Gerald D. Hines Waterwall Park</strong> <span class="free-badge">$0</span>.</td>
+            <td rowspan="3" class="cost-cell">
+              ~$325 / day<br>
+              <small style="font-weight:400;color:#475569;">
+                Hotel+Tax: $185<br>
+                Parking: $35<br>
+                Food/Groc: $95<br>
+                HMNS: $0 (Free)<br>
+                Gas: $10
+              </small>
+            </td>
+          </tr>
+          <tr data-day="Tue, Dec 29">
+            <td><strong>12:30 PM – 5:00 PM</strong><br>Afternoon</td>
+            <td>Indian lunch, snack/water grocery restock, and hotel rest so your child stays energized for the evening museum visit.</td>
+          </tr>
+          <tr data-day="Tue, Dec 29">
+            <td><strong>5:00 PM – 8:30 PM</strong><br>Evening</td>
+            <td><strong>Houston Museum of Natural Science (HMNS) — Free Tuesday Evening (5:00 PM – 8:00 PM, last entry 7:30 PM)</strong> <span class="free-badge">$0</span> for permanent dinosaur, gem &amp; wildlife halls <em>(arrive by 4:45 PM for first-come tickets)</em>, followed by dinner.</td>
+          </tr>
+
+          <!-- DEC 30 -->
+          <tr class="day-group-start" data-day="Wed, Dec 30">
+            <td rowspan="3">
+              <span class="day-pill">Wed, Dec 30</span><br>
+              <span class="holiday-tag">Kid's Choice &amp; Bats</span>
+            </td>
+            <td><strong>8:30 AM – 12:30 PM</strong><br>Morning</td>
+            <td>Let your child pick a favorite free park return (<strong>Barbara Fish Daniel Nature Play Area</strong> or <strong>Hermann Park</strong> <span class="free-badge">$0</span> + optional low-cost Hermann Park Railroad ride).</td>
+            <td rowspan="3" class="cost-cell">
+              ~$340 / day<br>
+              <small style="font-weight:400;color:#475569;">
+                Hotel+Tax: $185<br>
+                Parking: $35<br>
+                Food: $90<br>
+                Train/Park: $20<br>
+                Gas: $10
+              </small>
+            </td>
+          </tr>
+          <tr data-day="Wed, Dec 30">
+            <td><strong>12:30 PM – 5:00 PM</strong><br>Afternoon</td>
+            <td>Indian lunch, afternoon nap/rest, and optional second temple or local shopping visit.</td>
+          </tr>
+          <tr data-day="Wed, Dec 30">
+            <td><strong>5:00 PM – 8:30 PM</strong><br>Evening</td>
+            <td>Sunset stop at <strong>Waugh Drive Bridge</strong> to watch the bat emergence <span class="free-badge">$0</span> <em>(best when temps are above 50°F)</em>, followed by Indian dinner and a well-lit Downtown stroll.</td>
+          </tr>
+
+          <!-- DEC 31 -->
+          <tr class="day-group-start" data-day="Thu, Dec 31">
+            <td rowspan="3">
+              <span class="day-pill">Thu, Dec 31</span><br>
+              <span class="holiday-tag">New Year's Eve</span>
+            </td>
+            <td><strong>8:30 AM – 1:30 PM</strong><br>Morning</td>
+            <td>Pack/store luggage and visit <strong>Museum of Fine Arts, Houston (Free Thursdays all day for permanent collections)</strong> <span class="free-badge">$0</span> or <strong>Discovery Green</strong> morning play <span class="free-badge">$0</span>.</td>
+            <td rowspan="3" class="cost-cell">
+              ~$139 / day<br>
+              <small style="font-weight:400;color:#475569;">
+                Hotel: Checkout<br>
+                Food: $115<br>
+                Free Museums: $0<br>
+                Gas/Misc: $24
+              </small>
+            </td>
+          </tr>
+          <tr data-day="Thu, Dec 31">
+            <td><strong>1:30 PM – 5:00 PM</strong><br>Afternoon</td>
+            <td>Festive Indian lunch (biryani, paneer, mutton/chicken/shrimp) + afternoon downtime before evening crowds.</td>
+          </tr>
+          <tr data-day="Thu, Dec 31">
+            <td><strong>5:00 PM – 9:00 PM</strong><br>Evening</td>
+            <td>Optional <strong>The Health Museum (Free Thursdays 2:00 PM – 7:00 PM)</strong> or <strong>Children's Museum Free Family Night</strong> <span class="free-badge">$0</span> <em>(verify Dec 31 holiday hours)</em>, early NYE dinner, and festive lights at <strong>Avenida Houston</strong> before heading home early.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert-box">
+      <strong>Transit Tip to Save Even More:</strong> Ride the <strong>METRORail Red Line</strong> ($1.25/ride; kids 5 &amp; under free) directly from Downtown to the Museum District &amp; Hermann Park on Free Thursday &amp; Free Tuesday evenings to avoid $20–$30 museum garage fees.
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BUDGET CALCULATOR -->
+  <section id="calculator">
+    <h2>🧮 Interactive 7-Night Trip Budget Calculator</h2>
+    <p class="section-sub">Pre-loaded with your budget-optimized numbers (using free museum evenings and free parks). Adjust any slider to test scenarios.</p>
+
+    <div class="budget-controls">
+      <div class="control-group">
+        <label>Hotel / Night (incl. ~17% tax): <span id="hotelVal">$185</span></label>
+        <input type="range" id="hotelSlider" min="130" max="320" step="5" value="185" />
+      </div>
+      <div class="control-group">
+        <label>Parking / Night: <span id="parkVal">$35</span></label>
+        <input type="range" id="parkSlider" min="0" max="70" step="5" value="35" />
+      </div>
+      <div class="control-group">
+        <label>Food &amp; Groceries / Day (8 days): <span id="foodVal">$95</span></label>
+        <input type="range" id="foodSlider" min="65" max="180" step="5" value="95" />
+      </div>
+      <div class="control-group">
+        <label>Total Paid Activities (Week): <span id="actVal">$310</span></label>
+        <input type="range" id="actSlider" min="100" max="1000" step="10" value="310" />
+      </div>
+      <div class="control-group">
+        <label>Total Gas &amp; METRORail (Week): <span id="gasVal">$80</span></label>
+        <input type="range" id="gasSlider" min="40" max="180" step="10" value="80" />
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Lodging + Parking (7 Nights)</div>
+        <div class="val" id="calcLodging">$1,540</div>
+        <div class="note">Includes taxes &amp; downtown garage/valet</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Food &amp; Groceries (8 Days)</div>
+        <div class="val" id="calcFood">$760</div>
+        <div class="note">Indian meals + water/snacks</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Activities + Gas/Transit</div>
+        <div class="val" id="calcActGas">$390</div>
+        <div class="note">Zoo Lights, Aquarium, NASA + free nights</div>
+      </div>
+      <div class="kpi" style="background:#ccfbf1;border-color:#0f766e;">
+        <div class="label" style="color:#115e59;">Estimated Grand Total</div>
+        <div class="val" id="calcGrandTotal" style="color:#0f766e;">$2,690</div>
+        <div class="note">~$672 per person for the entire week</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE MUSEUM & PARK TIMINGS REFERENCE -->
+  <section id="free-guide">
+    <h2>🎟️ Free Museum Evenings &amp; Free Park Highlights Reference</h2>
+    <p class="section-sub">Quick rules and reservation tips so your family gets smooth free entry during holiday week.</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Free Museum Hours (Dec 24 – Dec 31)</h3>
+        <ul>
+          <li><strong>Children's Museum Houston (Thursdays 5:00 PM – 8:00 PM):</strong> Free Family Night (last entry 7:00 PM; at least one child required). Online tickets drop 48 hours in advance—book on Dec 22 for Dec 24!</li>
+          <li><strong>Houston Museum of Natural Science (Tuesdays 5:00 PM – 8:00 PM):</strong> Free permanent exhibit halls (last entry 7:30 PM), first-come, first-served at the box office. Arrive by 4:45 PM on Dec 29.</li>
+          <li><strong>Museum of Fine Arts, Houston (Thursdays):</strong> Free general admission to permanent collections all day on Dec 24 &amp; Dec 31.</li>
+          <li><strong>Always Free Museums:</strong> <em>Contemporary Arts Museum Houston</em> &amp; <em>The Menil Collection</em> (free every open day).</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Top Free Parks &amp; Playgrounds</h3>
+        <ul>
+          <li><strong>Discovery Green &amp; Downtown Holiday Villages:</strong> Whisper across the stone <em>Listening Vessels</em>, play on the playground, and walk through <em>Peppermint Plaza</em> &amp; <em>Twinkle Town</em>.</li>
+          <li><strong>Barbara Fish Daniel Nature Play Area (Buffalo Bayou Park):</strong> Features a 33-foot slide, tri-level treehouse deck, boulder scramble, and waterfall stream.</li>
+          <li><strong>Hermann Park Gardens &amp; Playground:</strong> Free entry to <em>McGovern Centennial Gardens</em>, the <em>Japanese Garden</em>, and the <em>Playground for All Children</em>.</li>
+          <li><strong>Gerald D. Hines Waterwall Park &amp; Waugh Bridge Bats:</strong> Dramatic 64-foot fountain wall (Uptown) and sunset bat emergence over Buffalo Bayou.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKING CHECKLIST -->
+  <section id="checklist">
+    <h2>🎒 Interactive Packing Checklist (Things to Carry)</h2>
+    <p class="section-sub">Check off items as you pack—your progress saves automatically in this browser.</p>
+
+    <div class="checklist-header">
+      <strong id="progressText">0 of 20 packed (0%)</strong>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <button class="btn-small" id="resetChecklist">Reset All</button>
+    </div>
+
+    <div class="checklist-grid" id="checklistContainer">
+      <div class="check-card">
+        <h3>🧥 Clothing &amp; Footwear</h3>
+        <label class="check-item"><input type="checkbox" data-id="c1"><span>Layered tops &amp; light sweaters (for 60s °F days)</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c2"><span>Medium warm jacket/coat (for 40s °F nights)</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c3"><span>Comfortable jeans, chinos &amp; activewear</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c4"><span>Cushioned walking shoes + extra socks</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c5"><span>Modest attire &amp; socks for Hindu temple visits</span></label>
+      </div>
+
+      <div class="check-card">
+        <h3>☔ Weather &amp; Daypack Gear</h3>
+        <label class="check-item"><input type="checkbox" data-id="w1"><span>Compact travel umbrella &amp; light rain shell</span></label>
+        <label class="check-item"><input type="checkbox" data-id="w2"><span>Sunglasses &amp; sunscreen for sunny afternoons</span></label>
+        <label class="check-item"><input type="checkbox" data-id="w3"><span>Day backpack for museum &amp; park outings</span></label>
+        <label class="check-item"><input type="checkbox" data-id="w4"><span>Reusable water bottles for 3 adults + 1 child</span></label>
+        <label class="check-item"><input type="checkbox" data-id="w5"><span>Hand sanitizer, tissues &amp; wet wipes</span></label>
+      </div>
+
+      <div class="check-card">
+        <h3>🧒 Kid Essentials &amp; Snacks</h3>
+        <label class="check-item"><input type="checkbox" data-id="k1"><span>Child's favorite dry snacks, biscuits &amp; juice boxes</span></label>
+        <label class="check-item"><input type="checkbox" data-id="k2"><span>Lightweight stroller or carrier (if needed)</span></label>
+        <label class="check-item"><input type="checkbox" data-id="k3"><span>Activity book, tablet &amp; headphones for rides</span></label>
+        <label class="check-item"><input type="checkbox" data-id="k4"><span>Extra change of clothes in daypack</span></label>
+        <label class="check-item"><input type="checkbox" data-id="k5"><span>Children's fever/cold medicine &amp; band-aids</span></label>
+      </div>
+
+      <div class="check-card">
+        <h3>💳 Documents &amp; Tech</h3>
+        <label class="check-item"><input type="checkbox" data-id="d1"><span>Government IDs, driver's license &amp; insurance cards</span></label>
+        <label class="check-item"><input type="checkbox" data-id="d2"><span>Hotel, free museum &amp; attraction ticket confirmations</span></label>
+        <label class="check-item"><input type="checkbox" data-id="d3"><span>Portable power banks &amp; charging cables</span></label>
+        <label class="check-item"><input type="checkbox" data-id="d4"><span>Daily prescription medications</span></label>
+        <label class="check-item"><input type="checkbox" data-id="d5"><span>Car phone mount &amp; car charger</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET HOTELS -->
+  <section id="stays">
+    <h2>🏨 Budget-Friendly Stays Near Downtown (3 Adults + 1 Child)</h2>
+    <p class="section-sub">Traditional resorts lie outside the city core; book a Downtown suite or two-queen room with breakfast included to maximize value.</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Suite &amp; Breakfast-Included Picks</h3>
+        <ul>
+          <li><strong>Fairfield by Marriott Inn &amp; Suites Downtown (1616 Main St):</strong> Practical budget rates, free breakfast, right on the METRORail Red Line.</li>
+          <li><strong>Hampton Inn Downtown Convention Center (710 Crawford St):</strong> Steps from Discovery Green; free hot breakfast saves ~$250/week for 4 guests.</li>
+          <li><strong>SpringHill Suites Downtown/Convention Center:</strong> Extra suite living space with sofa bed for 3 adults + 1 child.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Central Value &amp; Parking Tips</h3>
+        <ul>
+          <li><strong>Club Quarters Hotel Downtown (1085 Rusk St):</strong> Central location with competitive base rates; confirm 4-person bedding before booking.</li>
+          <li><strong>Cambria Hotel Downtown Convention Center:</strong> Modern rooms near parks and transit.</li>
+          <li><strong>Parking Savings:</strong> Downtown hotels charge ~$45–$65/night valet, while nearby 24/7 public garages (like <em>803 Fannin St Garage</em>) start around $10–$35/day.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDIAN FOOD, GROCERIES & GAS STATIONS -->
+  <section id="food">
+    <h2>🍛 Indian Veg &amp; Non-Veg Dining, Groceries &amp; Gas Stations</h2>
+    <p class="section-sub">Full-menu Indian restaurants sit a short 10–25 minute drive from Downtown.</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Indian Restaurants (Veg &amp; Non-Veg)</h3>
+        <ul>
+          <li><strong>Nirvana Indian Restaurant (Memorial Dr):</strong> Extensive vegetarian (paneer, dal, biryani) and non-veg (chicken, goat/lamb, fish, shrimp) menu.</li>
+          <li><strong>Surya India (Durham Dr / Washington Ave):</strong> Close to Downtown with rich curries, tandoori chicken, seafood, and vegetarian favorites.</li>
+          <li><strong>Aga's Restaurant &amp; Catering (Southwest Houston):</strong> Famous for generous family portions, grilled meats, goat chops, chicken, and veg dishes.</li>
+          <li><strong>Hillcroft / Southwest Corridor:</strong> Dozens of Indian eateries for South Indian dosa/idli, chaat, egg curries, and family dining.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Groceries &amp; Nearest Gas Stations</h3>
+        <ul>
+          <li><strong>Indian Groceries:</strong> <em>Subhlaxmi Grocers</em> (Southwest Fwy) and <em>Parivar Grocers</em> (Harwin Dr) for spices, rice, snacks, and produce.</li>
+          <li><strong>Everyday Supermarkets:</strong> H-E-B or Kroger along your routes into/out of Downtown for water, milk, fruit, and breakfast items.</li>
+          <li><strong>Nearest Downtown Gas Stations:</strong>
+            <br>• <strong>Shell:</strong> 2100 Hamilton St (24-hr, near Convention Center)
+            <br>• <strong>Exxon / Downtown Food Mart:</strong> 1818 Hamilton St (24-hr)
+            <br>• <strong>Shell (2003 Pease St)</strong> &amp; <strong>Chevron (1301 McKinney St)</strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLES & NIGHT SAFETY -->
+  <section id="places">
+    <h2>🛕 Nearby Hindu Temples &amp; Safe Night Walk Zones</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Nearby Hindu Temples (Free Entry)</h3>
+        <ul>
+          <li><strong>BAPS Shri Swaminarayan Mandir (1150 Brand Ln, Stafford):</strong> ~20–25 min SW of Downtown; hand-carved white marble &amp; limestone architecture. Check darshan hours before visiting.</li>
+          <li><strong>Hindu Worship Society Temple (2223 Wirtcrest Ln):</strong> ~15–20 min NW in Spring Branch; peaceful community temple—verify holiday timings ahead.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Safe Night Walk Zones</h3>
+        <ul>
+          <li><strong>Best After-Dark Walks:</strong> Well-lit, active pedestrian areas around <strong>Discovery Green</strong>, <strong>Avenida Houston</strong>, and busy hotel/restaurant blocks.</li>
+          <li><strong>Safety Habits:</strong> Stick to main illuminated avenues, avoid empty underpasses or quiet side streets late at night, and use rideshares or METRORail for evening transfers with a child.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Downtown Houston Family Tour Planner (Dec 24 – Dec 31, 2026) • Confirm holiday hours &amp; free museum reservations ahead of travel.
+</footer>
+
+<script>
+  // 1. Day Filter Tabs
+  const tabs = document.querySelectorAll('.day-tab');
+  const rows = document.querySelectorAll('#itineraryTable tbody tr');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const selected = tab.dataset.day;
+      rows.forEach(row => {
+        row.style.display = (selected === 'all' || row.dataset.day === selected) ? '' : 'none';
+      });
+    });
+  });
+
+  // 2. Interactive Budget Calculator (Budget-Optimized Defaults)
+  const hotelSlider = document.getElementById('hotelSlider');
+  const parkSlider = document.getElementById('parkSlider');
+  const foodSlider = document.getElementById('foodSlider');
+  const actSlider = document.getElementById('actSlider');
+  const gasSlider = document.getElementById('gasSlider');
+
+  function updateBudget() {
+    const hotel = Number(hotelSlider.value);
+    const park = Number(parkSlider.value);
+    const food = Number(foodSlider.value);
+    const act = Number(actSlider.value);
+    const gas = Number(gasSlider.value);
+
+    document.getElementById('hotelVal').textContent = `$${hotel}`;
+    document.getElementById('parkVal').textContent = `$${park}`;
+    document.getElementById('foodVal').textContent = `$${food}`;
+    document.getElementById('actVal').textContent = `$${act}`;
+    document.getElementById('gasVal').textContent = `$${gas}`;
+
+    const lodgingTotal = (hotel + park) * 7;
+    const foodTotal = food * 8;
+    const actGasTotal = act + gas;
+    const grandTotal = lodgingTotal + foodTotal + actGasTotal;
+
+    document.getElementById('calcLodging').textContent = `$${lodgingTotal.toLocaleString()}`;
+    document.getElementById('calcFood').textContent = `$${foodTotal.toLocaleString()}`;
+    document.getElementById('calcActGas').textContent = `$${actGasTotal.toLocaleString()}`;
+    document.getElementById('calcGrandTotal').textContent = `$${grandTotal.toLocaleString()}`;
+    document.getElementById('topTotalDisplay').textContent = `$${grandTotal.toLocaleString()}`;
+  }
+
+  [hotelSlider, parkSlider, foodSlider, actSlider, gasSlider].forEach(el => {
+    el.addEventListener('input', updateBudget);
+  });
+  updateBudget();
+
+  // 3. Interactive Packing Checklist with LocalStorage
+  const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+  const STORAGE_KEY = 'houston_trip_checklist_v2';
+
+  function loadChecklist() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    checkboxes.forEach(cb => {
+      cb.checked = !!saved[cb.dataset.id];
+      cb.closest('.check-item').classList.toggle('done', cb.checked);
+    });
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = checkboxes.length;
+    const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+    const pct = Math.round((checked / total) * 100);
+    progressText.textContent = `${checked} of ${total} packed (${pct}%)`;
+    progressFill.style.width = `${pct}%`;
+  }
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      saved[cb.dataset.id] = cb.checked;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      cb.closest('.check-item').classList.toggle('done', cb.checked);
+      updateProgress();
+    });
+  });
+
+  document.getElementById('resetChecklist').addEventListener('click', () => {
+    localStorage.removeItem(STORAGE_KEY);
+    checkboxes.forEach(cb => {
+      cb.checked = false;
+      cb.closest('.check-item').classList.remove('done');
+    });
+    updateProgress();
+  });
+
+  loadChecklist();
+</script>
+
+</body>
+</html>
